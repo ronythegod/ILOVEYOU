@@ -93,7 +93,7 @@ const crtLoveTl = () => {
     },
     onComplete: () => {
       [el.l, el.o, el.v, el.e].forEach(el => el.style.opacity = 0);
-      el.blop.play();
+      el.blop.currentTime = 0; el.blop.play();
     } }),
 
 
@@ -101,7 +101,7 @@ const crtLoveTl = () => {
     duration: move * 2 + boom,
     onComplete: () => {
       [el.y, el.o2].forEach(el => el.style.opacity = 0);
-      el.blop.play();
+      el.blop.currentTime = 0; el.blop.play();
     } }),
 
 
@@ -109,7 +109,7 @@ const crtLoveTl = () => {
     duration: move * 3 + boom * 2 - delta,
     onComplete: () => {
       el.i.style.opacity = 0;
-      el.blop.play();
+      el.blop.currentTime = 0; el.blop.play();
     } }),
 
 
@@ -117,7 +117,7 @@ const crtLoveTl = () => {
     duration: move * 3 + boom * 2,
     onComplete: () => {
       el.u.style.opacity = 0;
-      el.blup.play();
+      el.blup.currentTime = 0; el.blup.play();
     } }),
 
 
