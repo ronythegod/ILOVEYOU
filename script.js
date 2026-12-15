@@ -93,7 +93,7 @@ const crtLoveTl = () => {
     },
     onComplete: () => {
       [el.l, el.o, el.v, el.e].forEach(el => el.style.opacity = 0);
-      el.blop.currentTime = 0; el.blop.play();
+      
     } }),
 
 
@@ -101,7 +101,7 @@ const crtLoveTl = () => {
     duration: move * 2 + boom,
     onComplete: () => {
       [el.y, el.o2].forEach(el => el.style.opacity = 0);
-      el.blop.currentTime = 0; el.blop.play();
+      
     } }),
 
 
@@ -109,7 +109,7 @@ const crtLoveTl = () => {
     duration: move * 3 + boom * 2 - delta,
     onComplete: () => {
       el.i.style.opacity = 0;
-      el.blop.currentTime = 0; el.blop.play();
+      
     } }),
 
 
@@ -117,7 +117,7 @@ const crtLoveTl = () => {
     duration: move * 3 + boom * 2,
     onComplete: () => {
       el.u.style.opacity = 0;
-      el.blup.currentTime = 0; el.blup.play();
+      
     } }),
 
 
@@ -387,7 +387,7 @@ setInterval(() => {
   loveTl.replay();
 }, 4300);
 
-const volume = 0.2;
+const volume = 1.0;
 el.blup.volume = volume;
 el.blop.volume = volume;
 
@@ -407,3 +407,31 @@ const toggleSound = () => {
   };
 };
 el.sound.addEventListener("click", toggleSound());
+// --- Image click: sound plays, after it ends wait 1 second, then plays again ---
+const loveImg = document.querySelector(".my-img");
+const player = el.blup;
+let loving = false;
+let loopTimer = null;
+
+player.addEventListener("ended", () => {
+  if (!loving) return;
+  loopTimer = setTimeout(() => {
+    if (loving) {
+      player.currentTime = 0;
+      player.play();
+    }
+  }, 1000);
+});
+
+loveImg.style.cursor = "pointer";
+loveImg.addEventListener("click", () => {
+  if (!loving) {
+    loving = true;
+    player.currentTime = 0;
+    player.play();
+  } else {
+    loving = false;
+    clearTimeout(loopTimer);
+    player.pause();
+  }
+});
